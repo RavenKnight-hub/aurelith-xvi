@@ -1,0 +1,160 @@
+/* Community Hub styles. Shared wp-* base lives in world.css; these add
+   community-specific layout and safe fallbacks. */
+.wp-community {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.wp-community .wp-section-head h2 { margin: 0 0 4px; }
+.wp-community .wp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel2);
+}
+.wp-community .wp-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.wp-community .wp-tab:hover { color: var(--text); background: var(--panel3); }
+.wp-community .wp-tab.on {
+  background: linear-gradient(180deg, var(--gold2), var(--gold));
+  border-color: var(--gold);
+  color: #1a1408;
+  font-weight: 600;
+}
+.wp-community .wp-community-tab { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.wp-community .wp-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-width: 0;
+}
+.wp-community .wp-card h3 { margin-top: 0; }
+.wp-community .wp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.wp-community .wp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wp-community .wp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.wp-community .wp-badge.gold { color: var(--gold2); border-color: var(--gold); background: rgba(216, 180, 90, 0.1); }
+.wp-community .wp-badge.green { color: var(--green); border-color: var(--green); background: rgba(118, 168, 94, 0.12); }
+.wp-community .wp-badge.red { color: var(--red); border-color: var(--red); background: rgba(200, 80, 60, 0.12); }
+
+.social-empty {
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+}
+.social-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.social-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  background: var(--panel2);
+  padding: 9px 10px;
+  min-width: 0;
+}
+.social-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.social-title { font-weight: 600; }
+.social-meta { font-size: 11px; color: var(--muted); }
+.social-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.social-form { display: flex; flex-direction: column; gap: 8px; }
+.social-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.social-form-row > .social-field { flex: 1 1 160px; margin: 0; }
+.social-form-row > .btn { flex: 0 0 auto; }
+.social-field { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.social-field > span { font-size: 11px; color: var(--muted); letter-spacing: 0.3px; }
+.social-field input,
+.social-field select,
+.social-field textarea {
+  width: 100%;
+  min-height: 32px;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.social-field textarea { resize: vertical; min-height: 58px; }
+.social-field input:focus,
+.social-field select:focus,
+.social-field textarea:focus { outline: none; border-color: var(--gold); }
+
+.social-board { display: flex; flex-direction: column; gap: 2px; margin: 8px 0; }
+.social-board-head,
+.social-board-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 70px;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.social-board-head { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+.social-board-row { background: var(--panel2); border: 1px solid var(--line-soft); }
+.social-board-row > span:last-child { text-align: right; font-weight: 600; color: var(--gold2); }
+.social-board-row.mine { border-color: var(--gold); background: rgba(216, 180, 90, 0.08); }
+
+.social-subtabs { padding: 4px !important; }
+.social-rank-body { min-width: 0; }
+.social-table-wrap { overflow-x: auto; margin-top: 8px; }
+.social-table-wrap .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.social-table-wrap .table th,
+.social-table-wrap .table td { padding: 6px 8px; border-bottom: 1px solid var(--line-soft); text-align: left; }
+.social-table-wrap .table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+.social-table-wrap .table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .wp-community .wp-grid { grid-template-columns: 1fr; }
+  .social-form-row { align-items: stretch; }
+  .social-form-row > .social-field { flex-basis: 100%; }
+  .social-actions .btn { flex: 1 1 auto; }
+  .social-board-head, .social-board-row { grid-template-columns: 24px minmax(0, 1fr) 56px; }
+}

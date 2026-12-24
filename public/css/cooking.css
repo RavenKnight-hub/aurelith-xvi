@@ -1,0 +1,11 @@
+/* Cooking page */
+.cook-buff { max-width: 700px; margin: 10px 0; }
+.cook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+.cook-card { display: flex; flex-direction: column; gap: 5px; }
+.cook-card.locked { opacity: 0.72; }
+.cook-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cook-head b { font-size: 13.5px; color: var(--gold2); }
+.cook-needs { margin: 4px 0 6px; }
+.cook-ing { padding: 2px 0; font-size: 11.5px; border-bottom: 1px dashed var(--line-soft); }
+.cook-ing:last-child { border-bottom: 0; }
+.cook-card .btn { margin-top: auto; align-self: flex-start; }

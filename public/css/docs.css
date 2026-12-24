@@ -1,0 +1,532 @@
+/* Aurelith XVI: Echoes of the Astral Tide - static documentation pages */
+
+:root {
+  --bg: #12100e;
+  --panel: #1e1a16;
+  --panel-edge: #2e2721;
+  --gold: #d8b45a;
+  --gold-dim: #9c7f38;
+  --text: #e6ddcc;
+  --muted: #b9ae9c;
+  --link: #e2c06a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(216, 180, 90, 0.07), transparent 55%),
+    linear-gradient(180deg, #15120f 0%, #12100e 40%, #0e0c0a 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 180, 90, 0.35);
+}
+
+a:hover,
+a:focus {
+  color: #fff0c4;
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Header ---------- */
+
+.site-head {
+  border-bottom: 1px solid var(--panel-edge);
+  background: rgba(18, 16, 14, 0.9);
+}
+
+.site-head .wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 2.4vw, 24px);
+  letter-spacing: clamp(1px, 0.35vw, 3px);
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 0;
+  text-shadow: 0 0 20px rgba(216, 180, 90, 0.25);
+}
+
+.wordmark:hover,
+.wordmark:focus {
+  color: #ffe9a8;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.site-nav a {
+  border-bottom: 0;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.site-nav a:hover,
+.site-nav a:focus,
+.site-nav a[aria-current="page"] {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+main {
+  padding: 34px 0 56px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 3px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: #f4ead4;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(216, 180, 90, 0.28);
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-top: 34px;
+}
+
+h3 {
+  font-size: 17px;
+  margin-top: 26px;
+  color: #e9d9b4;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+ul,
+ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+strong,
+b {
+  color: #f3e7cd;
+  font-weight: 600;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  color: #e6c980;
+  background: #17140f;
+  border: 1px solid #2a241d;
+  border-radius: 2px;
+  padding: 1px 5px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--panel-edge);
+  margin: 30px 0;
+}
+
+.lede {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.date {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 18px;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 22px;
+  font-size: 14.5px;
+  background: #1a1713;
+  border: 1px solid var(--panel-edge);
+}
+
+caption {
+  caption-side: bottom;
+  padding-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+th {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--gold);
+  background: #221d17;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Callout ---------- */
+
+.callout {
+  background: #1b1712;
+  border: 1px solid var(--panel-edge);
+  border-left: 3px solid var(--gold-dim);
+  padding: 14px 18px;
+  margin: 18px 0 22px;
+  color: var(--muted);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Terms numbering ---------- */
+
+ol.terms {
+  counter-reset: term;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+ol.terms > li {
+  counter-increment: term;
+  margin: 0 0 26px;
+  padding: 0 0 0 44px;
+  position: relative;
+}
+
+ol.terms > li::before {
+  content: counter(term, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  color: var(--gold-dim);
+}
+
+ol.terms > li > h2 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
+ol.terms > li > p:last-child,
+ol.terms > li > ul:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Wiki ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 22px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap table {
+  margin: 0;
+}
+
+.table-wrap caption {
+  padding-bottom: 2px;
+}
+
+h2[id],
+h3[id] {
+  scroll-margin-top: 18px;
+}
+
+.wiki-toc {
+  background: #1a1713;
+  border: 1px solid var(--panel-edge);
+  border-radius: 3px;
+  padding: 18px 22px 20px;
+  margin: 18px 0 10px;
+}
+
+.wiki-toc > h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 28px;
+}
+
+.toc-group h3 {
+  margin: 8px 0 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.toc-group ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.toc-group li {
+  margin-bottom: 3px;
+}
+
+.toc-group a {
+  border-bottom: 0;
+}
+
+.toc-group a:hover,
+.toc-group a:focus {
+  border-bottom: 1px solid var(--gold);
+}
+
+.callout a {
+  color: var(--link);
+}
+
+.back-top {
+  text-align: right;
+  margin: 24px 0 0;
+  font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  .toc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-toc {
+    padding: 14px 16px 16px;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-foot {
+  border-top: 1px solid var(--panel-edge);
+  background: rgba(14, 12, 10, 0.9);
+  padding: 22px 0 30px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.foot-links .sep {
+  color: #4a4036;
+}
+
+.site-foot a {
+  border-bottom: 0;
+  color: var(--muted);
+}
+
+.site-foot a:hover,
+.site-foot a:focus {
+  color: var(--gold);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 620px) {
+  body {
+    font-size: 15px;
+  }
+
+  .site-head .wrap {
+    padding: 12px 16px;
+  }
+
+  .site-nav {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  main {
+    padding: 22px 0 40px;
+  }
+
+  .panel {
+    padding: 20px 18px 24px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 8px 9px;
+  }
+
+  ol.terms > li {
+    padding-left: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .wordmark {
+    font-size: clamp(15px, 4.5vw, 20px);
+    letter-spacing: clamp(1px, 0.5vw, 2px);
+  }
+
+  .site-nav {
+    font-size: 13px;
+    gap: 4px 14px;
+  }
+
+  .panel {
+    padding: 16px 14px 20px;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-head,
+  .site-foot {
+    display: none;
+  }
+
+  .panel {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  a {
+    color: #000;
+  }
+}

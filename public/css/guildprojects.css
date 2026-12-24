@@ -1,0 +1,40 @@
+/* Guild Projects page styles. Scoped classes work in every layout. */
+
+.gp-page { display: flex; flex-direction: column; gap: 10px; }
+.gp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.gp-head h2 { margin: 0 0 3px; }
+.gp-crowns {
+  display: inline-block; padding: 4px 10px; border: 1px solid var(--gold);
+  border-radius: 999px; color: var(--gold2); font-weight: 700; font-size: 12px;
+  background: rgba(0, 0, 0, 0.22); white-space: nowrap;
+}
+.gp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; align-items: start; }
+.gp-card { display: flex; flex-direction: column; gap: 8px; }
+.gp-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.gp-card-head h3 { margin: 0 0 2px; font-size: 14px; }
+.gp-level { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+.gp-badge {
+  display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+  text-transform: uppercase; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); background: rgba(0, 0, 0, 0.18);
+}
+.gp-badge.ready { color: var(--gold2); border-color: var(--gold); }
+.gp-badge.max { color: #8fd48f; border-color: #4f8f57; }
+.gp-bonus { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.gp-bonus b { color: var(--gold2); font-weight: 600; }
+.gp-progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+.gp-remain { margin: 4px 0 6px; }
+.gp-done { color: #8fd48f; }
+.gp-give { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+.gp-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--gold); }
+.gp-give-row { display: flex; gap: 6px; align-items: center; }
+.gp-give-row input { width: 110px; }
+.gp-quick { display: flex; gap: 5px; flex-wrap: wrap; }
+.gp-mats { display: flex; flex-direction: column; gap: 4px; max-height: 190px; overflow-y: auto; }
+.gp-mat { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; border-bottom: 1px dashed var(--line-soft); padding-bottom: 3px; }
+.gp-mat-btns { display: flex; gap: 4px; flex: none; }
+.gp-finish { margin-top: 4px; }
+.gp-empty { max-width: 560px; }
+.gp-log { display: flex; flex-direction: column; gap: 4px; }
+.gp-log-row { display: flex; gap: 8px; flex-wrap: wrap; color: var(--muted); }
+.gp-log-who { color: var(--gold2); font-weight: 600; }

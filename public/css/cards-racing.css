@@ -1,0 +1,150 @@
+/* Card minigame and mount racing pages. Uses theme variables for all layouts. */
+
+.card-game-page, .race-page { display: flex; flex-direction: column; gap: 10px; }
+.card-game-head, .race-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.card-game-head h2, .race-head h2 { margin: 0 0 3px; }
+.card-game-summary, .race-purse { display: flex; gap: 12px; flex-wrap: wrap; }
+.card-game-summary .kv, .race-purse .kv { margin: 0; min-width: 120px; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.card-tile {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  padding: 8px 9px; border: 1px solid var(--line); border-left-width: 3px;
+  border-radius: 6px; background: linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); cursor: default;
+}
+.card-tile.locked { opacity: 0.58; filter: saturate(0.6); }
+.card-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-rarity { color: var(--muted); font-weight: 700; }
+.card-qty { color: var(--gold2); font-weight: 700; }
+.card-name { color: var(--text); font-weight: 700; font-size: 12.5px; line-height: 1.3; }
+.card-kind { color: var(--muted); font-size: 10.5px; }
+.card-stats { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card-source { margin-top: 3px; font-size: 10px; color: var(--muted); line-height: 1.35; }
+
+.card-opponents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.card-opponent {
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+}
+.card-opp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-opp-quote { margin: 2px 0; font-style: italic; color: var(--muted); }
+.card-opp-deck-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
+.card-mini { font-size: 10px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); color: var(--text); }
+.card-opp-reward { line-height: 1.45; }
+
+.card-match { border-color: var(--gold); }
+.card-score-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; margin: 6px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); }
+.card-score-line b { color: var(--gold2); font-size: 14px; }
+.card-log { display: flex; flex-direction: column; gap: 2px; max-height: 140px; overflow-y: auto; margin: 6px 0; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 5px; background: var(--bg2); font-size: 11.5px; }
+.card-log-row.win { color: var(--green); }
+.card-log-row.lose { color: var(--red); }
+.card-hand-title { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+.card-hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.card-play-btn { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.card-play-btn:hover .card-tile { border-color: var(--gold2); box-shadow: 0 0 14px rgba(216, 180, 90, 0.22); }
+.card-play-btn:disabled { opacity: 0.5; cursor: wait; }
+.card-opp-deck .card-tile { opacity: 0.82; }
+.card-used { min-height: 12px; color: var(--muted); font-size: 9.5px; }
+
+.card-history, .race-history { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.card-history-row, .race-history-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+.card-history-row:last-child, .race-history-row:last-child { border-bottom: 0; }
+
+/* ---------- mount racing ---------- */
+.race-active { border-color: var(--gold); }
+.race-active-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.race-active-head h3 { margin-bottom: 2px; }
+.race-mount-emblem {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line);
+  background: var(--bg2); font-size: 16px; line-height: 1;
+}
+.race-mount-emblem-sm { width: 24px; height: 24px; font-size: 14px; }
+.race-queue-card { border-color: var(--gold); }
+.race-queue-title { color: var(--muted); margin: 8px 0 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 10px; }
+.race-queue-list { display: flex; flex-direction: column; gap: 2px; margin: 7px 0; }
+.race-queue-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+.race-queue-row:last-child { border-bottom: 0; }
+.race-queue-row.is-you .race-queue-name { color: var(--gold2); font-weight: 700; }
+.race-queue-name { color: var(--text); font-weight: 600; }
+.race-queue-mount { margin-left: auto; text-align: right; }
+.race-queue-count { color: var(--gold2); font-weight: 700; }
+.race-lanes { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.race-lane {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr) 68px;
+  grid-template-areas: 'info track place'; align-items: center; gap: 8px;
+  padding: 5px 8px; border: 1px solid var(--line-soft); border-radius: 7px; background: var(--bg2);
+}
+.race-lane.is-you { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(200, 164, 74, 0.25); }
+.race-lane-info { grid-area: info; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.race-lane-name { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-lane-mount { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-lane-track {
+  grid-area: track; position: relative; height: 38px; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--line); background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 36px),
+    linear-gradient(180deg, var(--bg2), var(--panel));
+}
+.race-lane-track::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 22px);
+  transform: translateY(-50%);
+}
+.race-lane-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: linear-gradient(90deg, rgba(200, 164, 74, 0.05), rgba(200, 164, 74, 0.22));
+  transition: width 60ms linear;
+}
+.race-finish-line {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 12px;
+  background: repeating-conic-gradient(#e8e8e8 0% 25%, #1b1b1b 0% 50%) 50% / 8px 8px;
+  border-left: 1px solid var(--line);
+  opacity: 0.9; z-index: 1;
+}
+.race-runner {
+  position: absolute; top: 50%; left: 0; transform: translate(0, -50%); z-index: 2;
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 17px; line-height: 1;
+  border: 2px solid var(--gold); background: var(--bg2);
+  box-shadow: 0 0 10px rgba(242, 215, 149, 0.3);
+  transition: left 60ms linear, transform 60ms linear, box-shadow 200ms ease;
+  will-change: left, transform;
+}
+.race-runner.is-riding { animation: race-bob 0.3s ease-in-out infinite alternate; }
+.race-runner.is-done { border-color: var(--green); box-shadow: 0 0 14px rgba(116, 198, 157, 0.5); }
+@keyframes race-bob {
+  from { margin-top: 0; }
+  to { margin-top: -3px; }
+}
+.race-lane-place { grid-area: place; text-align: right; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.race-results-table { margin-top: 4px; }
+.race-result-you td { background: rgba(245, 215, 122, 0.08); }
+.race-result-racer { display: inline-flex; align-items: center; gap: 6px; }
+.race-timer { display: flex; justify-content: center; margin: 10px 0 4px; }
+.race-clock {
+  min-width: 190px; text-align: center; padding: 8px 14px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--gold2);
+  font-weight: 700; font-size: 16px; letter-spacing: 0.5px; font-variant-numeric: tabular-nums;
+}
+.race-mounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 7px; margin-top: 8px; }
+.race-mount { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border: 1px solid var(--line); border-left-width: 3px; border-radius: 6px; background: var(--bg2); }
+.race-mount.active { box-shadow: inset 0 0 0 1px var(--gold); }
+.race-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.race-course { display: flex; flex-direction: column; }
+.race-course.locked { opacity: 0.58; }
+.race-course-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.race-course-head b { color: var(--text); font-size: 13px; }
+.race-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); }
+.race-page select { width: auto; min-width: 220px; max-width: 100%; }
+
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-hand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-game-head, .race-head { flex-direction: column; }
+  .card-score-line { flex-wrap: wrap; justify-content: center; }
+  .race-lane { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'info place' 'track track'; }
+  .race-lane-track { height: 34px; }
+  .race-runner { width: 26px; height: 26px; font-size: 15px; }
+}

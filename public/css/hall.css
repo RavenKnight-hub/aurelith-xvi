@@ -1,0 +1,47 @@
+/* Home & Hall page styles */
+
+.hall-page { display: flex; flex-direction: column; gap: 10px; }
+.hall-tab { display: flex; flex-direction: column; gap: 10px; }
+.hall-card { display: flex; flex-direction: column; gap: 10px; }
+.hall-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.hall-card-head h3 { margin: 0 0 2px; }
+.hall-owner { text-align: right; line-height: 1.4; }
+.hall-owner b { color: var(--gold2); }
+
+.hall-showcase {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px;
+}
+.hall-show-item {
+  background: var(--bg2); border: 1px solid var(--line-soft); border-radius: 5px;
+  padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.hall-show-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+.hall-show-item b { font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+
+.hall-quote {
+  border-left: 3px solid var(--gold); background: var(--bg2);
+  padding: 7px 10px; border-radius: 4px; font-size: 12.5px; color: var(--text);
+}
+
+.hall-edit .field { max-width: 560px; }
+.hall-visited { display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.hall-visited-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hall-visited-head h3 { margin: 0; }
+
+.hall-gb-form { display: flex; gap: 6px; flex-wrap: wrap; }
+.hall-gb-form input { flex: 1; min-width: 180px; width: auto; }
+.hall-gb-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.hall-gb-entry { background: var(--bg2); border: 1px solid var(--line-soft); border-radius: 5px; padding: 6px 9px; }
+.hall-gb-head { display: flex; align-items: center; gap: 8px; }
+.hall-gb-head b { color: var(--gold); font-size: 12px; }
+.hall-gb-del { margin-left: auto; }
+.hall-gb-text { font-size: 12.5px; margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.hall-guild-title { display: flex; align-items: center; gap: 10px; }
+.hall-crest { font-size: 26px; line-height: 1; }
+.hall-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.hall-member {
+  background: var(--bg2); border: 1px solid var(--line-soft); border-radius: 5px;
+  padding: 7px 9px; display: flex; flex-direction: column; gap: 2px;
+}
+.hall-member b { color: var(--gold2); }

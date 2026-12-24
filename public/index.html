@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelith XVI: Echoes of the Astral Tide — browser fantasy RPG</title>
+<meta name="description" content="Aurelith XVI: Echoes of the Astral Tide is a free browser fantasy RPG. Fight monsters, level up, upgrade gear, join a guild and take on area bosses.">
+<link rel="stylesheet" href="/css/game.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="landing-body" data-theme="ember">
+<header class="site-top">
+  <div class="socials">
+    <a href="https://facebook.com/LyraniaPbbg" aria-label="Facebook" title="Facebook">f</a>
+    <a href="mailto:nitemare@lyrania.co.uk" aria-label="Email" title="Email us">@</a>
+    <a href="https://twitter.com/LyraniaPBBG" aria-label="Twitter" title="Twitter">t</a>
+    <a href="https://discord.gg/VJAWwmK" aria-label="Discord" title="Discord">d</a>
+  </div>
+  <div class="online">Players Online: <b id="onlineCount">—</b></div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <a class="wordmark" href="/">Aurelith XVI: Echoes of the Astral Tide</a>
+    <p class="tagline">A free fantasy RPG you play in your browser. No download. No install.</p>
+  </div>
+</div>
+
+<main class="landing">
+  <section class="auth-col">
+    <div class="panel auth-panel" id="authPanel">
+      <div class="tabs" id="authTabs">
+        <button class="on" data-tab="login">Login</button>
+        <button data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <label class="field"><span>Username</span><input name="username" required maxlength="25" placeholder="Your username"></label>
+        <label class="field"><span>Password</span><input name="password" type="password" required placeholder="Your password"></label>
+        <label class="field hidden" id="totpField"><span>Authenticator code</span><input name="code" inputmode="text" autocomplete="one-time-code" maxlength="20" placeholder="6-digit code or recovery code"><em>Open your authenticator app and enter its current 6-digit code. You can use a recovery code too.</em></label>
+        <label class="check"><input type="checkbox" name="remember"> Don't show login message</label>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="showPw"> Show password characters</label>
+        <button class="btn gold block" style="margin-top:14px" type="submit">Enter</button>
+        <p class="small center" style="margin:10px 0 0"><a href="#" id="forgotLink">Forgot your password?</a></p>
+        <p class="form-error" id="loginError"></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" autocomplete="off">
+        <label class="field"><span>Username</span><input name="username" required maxlength="25" placeholder="Letters only, 4 to 25">
+          <em>This is the name people will know you as in-game. Letters only (A-Z): no numbers, spaces or symbols.</em></label>
+        <label class="field"><span>Email</span><input name="email" type="email" required placeholder="you@example.com">
+          <em>A real address. One account per email.</em></label>
+        <label class="field"><span>Password</span><input name="password" type="password" required placeholder="At least 5 characters"></label>
+        <label class="field"><span>Confirm Password</span><input name="confirm" type="password" required placeholder="Repeat it"></label>
+        <div class="field"><span>Gender</span>
+          <div class="radios">
+            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Non-Binary"> Non-Binary</label>
+          </div>
+        </div>
+        <label class="field"><span>Class</span>
+          <select name="class" id="classSel" required></select>
+          <em>Your class sets your role in a party: Tank, Healer or DPS.</em></label>
+        <label class="field"><span>Ref Code</span><input name="ref" maxlength="10" placeholder="Optional">
+          <em>Your friend's character ID goes here. They get a bonus, and so do you.</em></label>
+        <label class="check"><input type="checkbox" name="tos" required> I accept the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a></label>
+        <button class="btn gold block" style="margin-top:14px" type="submit">Create</button>
+        <p class="form-error" id="registerError"></p>
+      </form>
+
+      <form id="forgotForm" class="auth-form hidden" autocomplete="off">
+        <h3>Forgot Password</h3>
+        <label class="field"><span>Username</span><input name="username" required maxlength="25"></label>
+        <label class="field"><span>Enter Email</span><input name="email" type="email" required></label>
+        <button class="btn gold block" type="submit">Reset Password</button>
+        <p class="small center" style="margin:10px 0 0"><a href="#" id="backLink">Back to login</a></p>
+        <p class="form-note" id="forgotNote"></p>
+      </form>
+    </div>
+
+    <div class="panel side-note">
+      <h2>New here?</h2>
+      <p class="small muted">Read the <a href="/new-player-guide.html">New Player Guide</a> for the first five minutes: register, take the tour, fight your first monster, and find your way around.</p>
+      <div class="mini-stats">
+        <div><b>18</b><span>areas</span></div>
+        <div><b>5,400</b><span>monsters</span></div>
+        <div><b>120</b><span>gear pieces</span></div>
+        <div><b>700,000</b><span>quests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-col">
+    <div class="panel">
+      <h2>Latest News</h2>
+      <div id="newsList" class="news-list"><div class="empty">Loading…</div></div>
+    </div>
+    <div class="panel">
+      <h2>Latest Updates</h2>
+      <div id="updateList" class="news-list"><div class="empty">Loading…</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a href="/new-player-guide.html">New Player's Guide</a>
+  <span>|</span>
+  <a href="/privacy.html">Privacy Policy</a>
+  <span>|</span>
+  <a href="/terms.html">Terms of Service</a>
+  <p class="tiny muted">© 2026 Aurelith XVI: Echoes of the Astral Tide. A browser RPG. Play fair, one account per person.</p>
+</footer>
+
+<script type="module" src="/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* Pet Battles page. Uses theme variables from game.css. */
+
+.pb-page { display: flex; flex-direction: column; gap: 10px; }
+.pb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.pb-head h2 { margin: 0 0 3px; }
+.pb-summary { display: flex; gap: 12px; flex-wrap: wrap; }
+.pb-summary .kv { margin: 0; min-width: 110px; }
+
+.pb-result { border-left: 3px solid var(--gold); }
+.pb-result.won { border-left-color: var(--green); }
+.pb-result.lost { border-left-color: var(--red); }
+.pb-result h3 { margin-bottom: 4px; }
+
+.pb-duel { border-color: var(--gold); }
+.pb-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pb-side { padding: 9px 11px; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--bg2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pb-side-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pb-side-head b { color: var(--gold2); font-size: 14px; }
+.pb-hp-label { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.pb-hp-label b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.pb-round-line { text-align: center; margin: 2px 0 0; }
+.pb-log {
+  display: flex; flex-direction: column; gap: 2px; max-height: 190px; overflow-y: auto;
+  margin: 4px 0; padding: 7px 9px; border: 1px solid var(--line-soft); border-radius: 5px;
+  background: var(--bg2); font-size: 12px; line-height: 1.5;
+}
+.pb-log-row { color: var(--muted); }
+.pb-log-row.you { color: var(--gold2); }
+.pb-log-row.enemy { color: #d19c9c; }
+.pb-log-row.info { color: var(--text); font-weight: 600; }
+.pb-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+.pb-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+.pb-pet {
+  display: flex; flex-direction: column; gap: 3px; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel)); min-width: 0;
+}
+.pb-pet.is-active { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(216, 180, 90, 0.2); }
+.pb-pet-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.pb-pet-head b { color: var(--text); }
+.pb-pet-bar { margin-top: 3px; }
+
+.pb-history { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.pb-history-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+.pb-history-row:last-child { border-bottom: 0; }
+.pb-win { color: var(--green); font-weight: 600; }
+.pb-loss { color: var(--red); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .pb-versus { grid-template-columns: 1fr; }
+  .pb-head { flex-direction: column; }
+}
