@@ -132,6 +132,7 @@ const COMMAND_TABS = [
       { cmd: '/kick <name>', desc: 'End a player session. They return to the login page.' },
       { cmd: '/promote <name> <title>', desc: 'Promote a player up to Community Manager.' },
       { cmd: '/demote <name>', desc: 'Remove a title from a player below your position.' },
+      { cmd: '/clear', desc: 'Delete all chat messages for every player.' },
     ],
   },
   {
@@ -384,6 +385,13 @@ function register(app, helpers) {
     };
     const findPlayer = async (name) => get('SELECT id, username, COALESCE(role,\'player\') role FROM users WHERE username_lc = $1',
       [String(name || '').toLowerCase()]);
+        if (cmd === 'clear') {
+      if (me.rank < 2) return bad(res, 'Only Moderators and above can clear the chat.');
+      const deleted = await run('DELETE FROM chat');
+      const count = deleted.rowCount || 0;
+      await staffLog(req.userId, await senderName(), 'clear', null, '', `${count} messages`);
+      return reply(`Cleared ${count} chat messages for all players.`);
+    }
 
     if (cmd === 'welcome') {
       if (me.rank < 1) return bad(res, 'Only staff can welcome players.');
