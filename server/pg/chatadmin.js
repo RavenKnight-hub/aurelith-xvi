@@ -14,16 +14,18 @@ const CL = require('../classes');
 const ONLINE_STAFF = { owner: 'Owner', admin: 'Admin', community: 'Community', moderator: 'Mod', support: 'Support' };
 
 async function onlineList() {
-  const rows = await all(`SELECT u.id, u.username, u.role, c.level, c.class AS cls, c.title,
-      c.guild_id, g.name AS guild_name, g.tag AS guild_tag
+    const rows = await all(`SELECT u.id, u.username, u.role, c.level, c.class AS cls, c.title,
+      c.guild_id, g.name AS guild_name, g.tag AS guild_tag, COALESCE(qv.vip, 0) AS vip
     FROM users u JOIN chars c ON c.user_id = u.id
     LEFT JOIN guilds g ON g.id = c.guild_id
+    LEFT JOIN qol_vip qv ON qv.user_id = u.id
     WHERE u.last_seen > $1 AND u.banned = 0
     ORDER BY LOWER(u.username)`, [now() - 5 * 60000]);
   return rows.map(r => {
     const staff = r.role && r.role !== 'player' ? (ONLINE_STAFF[r.role] || r.role) : null;
     return {
       id: r.id, username: r.username, level: r.level, className: CL.classInfo(r.cls).name,
+      vip: !!Number(r.vip),
       role: staff ? r.role : null, roleName: staff,
       title: r.title || null, titleInfo: TITLES.infoByTitle(r.title || null),
       guild: r.guild_id ? { id: r.guild_id, name: r.guild_name, tag: r.guild_tag } : null,
@@ -35,9 +37,9 @@ async function onlineList() {
 const CHAT_CHANNELS = ['say', 'staff', 'shout', 'tell', 'party', 'alliance', 'guild', 'company', 'novice'];
 
 const CHAT_BASE = `SELECT c.id, c.user_id, c.username, c.message, c.created, c.channel, c.mount, c.target, c.system, c.milestone,
-      tu.username AS target_name, COALESCE(u.role, 'player') AS role, cu.title AS equipped_title
+      tu.username AS target_name, COALESCE(u.role, 'player') AS role, cu.title AS equipped_title, COALESCE(qv.vip, 0) AS vip
     FROM chat c LEFT JOIN users u ON u.id = c.user_id LEFT JOIN users tu ON tu.id = c.target
-    LEFT JOIN chars cu ON cu.user_id = c.user_id`;
+    LEFT JOIN chars cu ON cu.user_id = c.user_id LEFT JOIN qol_vip qv ON qv.user_id = c.user_id`;
 
 async function announcements() {
   const rows = await all(`${CHAT_BASE} WHERE c.channel = 'announce' ORDER BY c.id DESC LIMIT 5`);
