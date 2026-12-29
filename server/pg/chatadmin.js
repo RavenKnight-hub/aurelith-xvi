@@ -118,6 +118,7 @@ const COMMAND_TABS = [
       { cmd: '/mute <name> [minutes]', desc: 'Stop a player from chatting. 30 minutes by default, 1440 at most.' },
       { cmd: '/unmute <name>', desc: 'Let a muted player chat again.' },
       { cmd: '/warn <name> <reason>', desc: 'Send a private warning to a player. It is saved to their log.' },
+      { cmd: '/clear', desc: 'Delete all chat messages for every player.' },
     ],
   },
   {
@@ -132,8 +133,7 @@ const COMMAND_TABS = [
       { cmd: '/kick <name>', desc: 'End a player session. They return to the login page.' },
       { cmd: '/promote <name> <title>', desc: 'Promote a player up to Community Manager.' },
       { cmd: '/demote <name>', desc: 'Remove a title from a player below your position.' },
-      { cmd: '/clear', desc: 'Delete all chat messages for every player.' },
-    ],
+          ],
   },
   {
     key: 'owner', label: 'Lead Game Master', rank: 5, commands: [
