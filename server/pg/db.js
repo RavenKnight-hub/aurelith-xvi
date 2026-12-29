@@ -377,7 +377,7 @@ function ledgerSourceFor(method, pathname) {
     [/\/casino/, 'Casino'], [/\/racing/, 'Racing'], [/\/cards/, 'Cards'], [/\/hunts/, 'Hunt'], [/\/stickers/, 'Sticker book'],
     [/\/exploration/, 'Deep zone'], [/\/extraction/, 'Extraction'], [/\/endgame/, 'Endgame'], [/\/workshop/, 'Workshop'],
     [/\/retainers/, 'Retainer'], [/\/relic/, 'Relic'], [/\/pvp/, 'PvP'], [/\/vanguard/, 'Crystal Vanguard'], [/\/triad/, 'Triad Warfront'],
-    [/\/temple/, 'Spiritstone Temple'], [/\/boosts/, 'Boost purchase'], [/\/pet/, 'Pet'], [/\/upgrade/, 'Gear upgrade'],
+    [/\/temple/, 'Spiritstone Temple'], [/\/boosts/, 'Boost purchase'], [/\/qol/, 'QoL/ViP purchase'], [/\/pet/, 'Pet'], [/\/upgrade/, 'Gear upgrade'],
     [/\/orb/, 'Orb upgrade'], [/\/item\/use/, 'Item use'], [/\/heal/, 'Potion use'], [/\/gather/, 'Gathering'],
     [/\/events?/, 'Live event'], [/\/world\//, 'World'], [/\/travel/, 'Travel'],
   ];
