@@ -23,6 +23,7 @@ const CL = require('./classes');
 const P = require('./pg/passive');
 const GC = require('./pg/gc');
 const B = require('./pg/boosts');
+const QOL = require('./pg/qol');
 const GA = require('./pg/gauges');
 const LBM = require('./limitbreak');
 const PROF = require('./pg/professions');
@@ -744,6 +745,12 @@ app.post('/api/boosts/autos', auth, async (req, res) => {
 
 app.post('/api/boosts/reset', auth, async (req, res) => {
   const r = await B.reset(await PDB.getChar(req.userId));
+  if (r.error) return bad(res, r.error);
+  res.json({ ...r, ok: true, state: await stateFor(req.userId) });
+});
+
+app.post('/api/qol/buy', auth, async (req, res) => {
+  const r = await QOL.buy(req.userId, clean(req.body.item, 20));
   if (r.error) return bad(res, r.error);
   res.json({ ...r, ok: true, state: await stateFor(req.userId) });
 });
