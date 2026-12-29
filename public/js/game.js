@@ -65,6 +65,12 @@ let attackAt = 0;
 const ATTACK_GAP = 2000;
 const AUTO_GAP = 6000;
 const AUTO_FIGHTS = 5;
+function attackGap() {
+  return state.user && state.user.qol && state.user.qol.perks && state.user.qol.perks.attack ? 1000 : ATTACK_GAP;
+}
+function autoGap() {
+  return state.user && state.user.qol && state.user.qol.perks && state.user.qol.perks.auto ? 3000 : AUTO_GAP;
+}
 let chatChannel = 'shout';
 const chatSystem = [];
 let chatTab = 'chat';
@@ -286,7 +292,9 @@ function onlineColumn(name, items, emptyText) {
     h('div', { class: 'online-list' }, items.length ? items : h('div', { class: 'online-empty' }, emptyText)),
   );
 }
-
+function vipMark(p) {
+  return p.vip ? h('span', { class: 'vip-badge', title: 'Astral ViP' }, h('span', { class: 'vip-crown' }, '\u265b'), ' ViP') : null;
+}
 async function openOnline() {
   const wrap = h('div', { class: 'online-wrap' });
   const listBox = h('div', { class: 'online-cols' }, h('div', { class: 'online-empty' }, 'Loading…'));
@@ -316,18 +324,18 @@ async function openOnline() {
     countEl.textContent = `(${fmtNum(players.length)})`;
 
     const staffCol = onlineColumn('Staff', staff.map(p => h('div', { class: 'online-item' },
-      h('span', { class: `or-role or-${p.role}` }, p.roleName), ' ', nameLink(p.username),
+            h('span', { class: `or-role or-${p.role}` }, p.roleName), ' ', nameLink(p.username), ' ', vipMark(p),
     )), 'No staff online.');
 
     const guildCol = onlineColumn('Guild', guilded.map(p => h('div', { class: 'online-item' },
-      h('span', { class: 'or-guild', title: p.guild.name }, `[${p.guild.tag || p.guild.name}]`), ' ', nameLink(p.username),
+           h('span', { class: 'or-guild', title: p.guild.name }, `[${p.guild.tag || p.guild.name}]`), ' ', nameLink(p.username), ' ', vipMark(p),
     )), 'No guild members online.');
 
     // Staff appear in the Staff column only, so leave them out of the Players list.
     const playerCol = onlineColumn('Players', players.filter(p => !p.role).map(p => {
       const info = p.titleInfo;
       return h('div', { class: 'online-item', title: `Level ${p.level} ${p.className}` },
-        nameLink(p.username), ' ',
+       nameLink(p.username), ' ', vipMark(p), ' ',
         info ? titleSpan(info, 'or-title') : h('span', { class: 'or-title or-default' }, 'Adventurer'),
       );
     }), 'No players online.');
@@ -1195,7 +1203,7 @@ async function doFight() {
     if (auto.on) stopAuto();
   }
   busy = false;
-  attackAt = Date.now() + ATTACK_GAP;
+    attackAt = Date.now() + attackGap();
   const btn = document.getElementById('attackBtn');
   if (btn) btn.disabled = true;
   return ok;
@@ -1206,9 +1214,10 @@ function startAuto() {
   stopAuto();
   auto.on = true;
   auto.left = Math.max(1, Number(state.user.autos) || AUTO_FIGHTS);
-  auto.nextAt = Date.now() + AUTO_GAP;
+  const gap = autoGap();
+  auto.nextAt = Date.now() + gap;
   renderPage();
-  auto.timer = setTimeout(autoStep, AUTO_GAP);
+  auto.timer = setTimeout(autoStep, gap);
 }
 
 async function autoStep() {
@@ -1229,9 +1238,10 @@ async function autoStep() {
     renderPage();
     return;
   }
-  auto.nextAt = Date.now() + AUTO_GAP;
+  const gap = autoGap();
+  auto.nextAt = Date.now() + gap;
   renderPage();
-  auto.timer = setTimeout(autoStep, AUTO_GAP);
+  auto.timer = setTimeout(autoStep, gap);
 }
 
 function stopAuto() {
@@ -1726,11 +1736,12 @@ function paintChat() {
       h('span', { class: 'ts' }, `[${ts}] `),
       h('span', { class: 'ch', style: { color: chanInfo(m.channel === 'new' ? 'novice' : m.channel)[2] } },
         ownTell ? `You tell ${m.target_name || 'them'}: ` : `${chanInfo(m.channel === 'new' ? 'novice' : m.channel)[1]}: `),
-      ownTell ? null : titleSpan(m.titleInfo, 'chat-title'),
+           ownTell ? null : titleSpan(m.titleInfo, 'chat-title'),
+      m.vip ? h('span', { class: 'vip-badge', title: 'Astral ViP' }, h('span', { class: 'vip-crown' }, '\u265b'), ' ViP') : null,
       staff ? h('span', { class: `gm-badge ${staff.cls}`, title: staff.label },
         h('span', { class: 'gm-crown' }, staff.icon),
         h('span', { class: 'gm-text' }, staff.label)) : null,
-      ownTell ? null : h('span', { class: `${staff ? `who staff-name ${staff.who}` : 'who'} clickname`, title: 'View character', onclick: () => openProfile(m.username) }, m.username),
+      ownTell ? null : h('span', { class: `${staff ? `who staff-name ${staff.who}` : 'who'}${m.vip ? ' vip-name' : ''} clickname`, title: 'View character', onclick: () => openProfile(m.username) }, m.username),
       m.mount ? (m.mount === 'Bahamut'
         ? h('span', { class: 'chat-mount mount-celestial' }, ' [✦ Bahamut ✦]')
         : h('span', { style: { color: '#c9a227', fontSize: '11px' } }, ` [${m.mount}]`)) : null,
