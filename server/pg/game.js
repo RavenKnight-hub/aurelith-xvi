@@ -11,6 +11,7 @@ const R = require('../raids');
 const CL = require('../classes');
 const PS = require('./passive');
 const B = require('./boosts');
+const QOL = require('./qol');
 const GA = require('./gauges');
 const LB = require('../limitbreak');
 const PETS = require('./pets');
@@ -947,7 +948,7 @@ async function playerSnapshot(userId) {
     company: gcm ? { key: gcm.company, name: gcm.def.name, rankName: GC.RANKS[gcm.rank], seals: gcm.seals, bonus: gcm.def.bonus } : null,
     quest: quest ? { ...quest, progress: Math.min(char.quest_progress, quest.count) } : null,
     nextQuest: nextQuest ? { ...nextQuest, progress: 0 } : null,
-    pet, petsOwned, settings: parse(char.settings, {}), boosts: B.boostsOf(char), autos: B.metaOf(char).autos,
+        pet, petsOwned, settings: parse(char.settings, {}), boosts: B.boostsOf(char), autos: B.metaOf(char).autos, qol: await QOL.state(userId),
     ancients: await PS.ancientEffects(userId, char.class),
     gauge: GA.info(char.class, char), lb: LB.info(char),
     questsDone: char.quests_done, questTotal: QL.TOTAL, story: await storyView(userId),
