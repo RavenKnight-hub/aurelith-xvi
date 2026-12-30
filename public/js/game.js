@@ -1698,7 +1698,7 @@ function paintChat() {
     return;
   }
   if (chatTab === 'loot') {
-    const loot = (state.logs || []).filter(l => /gem|jade|spiritstone|orb|map|frag|chest|loot/i.test(l)).slice(-30);
+        const loot = (state.logs || []).filter(l => /gem|jade|spiritstone|orb|map|frag|chest|loot/i.test(l)).slice(-30).reverse();
     if (!loot.length) box.append(h('div', { class: 'chat-line' }, h('span', { class: 'sys' }, 'No loot yet.')));
     for (const l of loot) {
       box.append(h('div', { class: 'chat-line' }, h('span', { class: 'ch' }, '[Loot] '), h('span', { class: 'loot' }, l)));
@@ -1719,7 +1719,12 @@ function paintChat() {
     }[chatChannel] || 'Nobody has spoken yet.';
     box.append(h('div', { class: 'chat-line' }, h('span', { class: 'sys' }, hint)));
   }
-  for (const m of chatMessages) {
+  // Newest messages sit at the top. Pinned announcements and notices stay above the chat.
+  const order = [
+    ...chatMessages.filter(m => m.channel === 'announce' || m.channel === 'notice').reverse(),
+    ...chatMessages.filter(m => m.channel !== 'announce' && m.channel !== 'notice').reverse(),
+  ];
+  for (const m of order) {
     const t = new Date(m.created);
     const ts = t.toLocaleTimeString('en-GB', { hour12: false });
     if (m.system) {
@@ -1751,11 +1756,10 @@ function paintChat() {
         ? h('button', { class: 'chat-report', onclick: () => reportChat(m) }, 'Report') : null,
     ));
   }
-  for (const s of chatSystem) {
-    box.append(h('div', { class: 'chat-line' },
-      h('span', { class: 'sys', style: { color: s.error ? '#ff5f5f' : '#9fe3b0', whiteSpace: 'pre-line' } }, s.text)));
-  }
-  box.scrollTop = box.scrollHeight;
+  const sysLines = chatSystem.map(s => h('div', { class: 'chat-line' },
+    h('span', { class: 'sys', style: { color: s.error ? '#ff5f5f' : '#9fe3b0', whiteSpace: 'pre-line' } }, s.text)));
+  if (sysLines.length) box.prepend(...sysLines);
+  box.scrollTop = 0;
 }
 
 async function loadChat() {
