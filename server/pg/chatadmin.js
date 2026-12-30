@@ -47,6 +47,8 @@ async function announcements() {
 }
 
 async function notices(userId) {
+  // Welcome notices last 10 seconds. Remove any that outlived that window.
+  await run("DELETE FROM chat WHERE channel = 'notice' AND target = $1 AND message LIKE 'Welcome to Aurelith XVI%' AND created < $2", [userId, now() - 10000]);
   const rows = await all(`${CHAT_BASE} WHERE c.channel = 'notice' AND c.target = $1 ORDER BY c.id DESC LIMIT 10`, [userId]);
   return rows.reverse();
 }
@@ -381,9 +383,10 @@ function register(app, helpers) {
       if (!cachedSender) cachedSender = (await get('SELECT username FROM users WHERE id = $1', [req.userId])).username;
       return cachedSender;
     };
-    const notify = async (targetId, text) => {
-      await run('INSERT INTO chat (user_id,username,channel,message,created,mount,area_id,target) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+       const notify = async (targetId, text) => {
+      const r = await run('INSERT INTO chat (user_id,username,channel,message,created,mount,area_id,target) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
         [req.userId, await senderName(), 'notice', text.slice(0, 200), now(), '', 0, targetId]);
+      return r.lastInsertRowid || null;
     };
     const findPlayer = async (name) => get('SELECT id, username, COALESCE(role,\'player\') role FROM users WHERE username_lc = $1',
       [String(name || '').toLowerCase()]);
@@ -399,7 +402,11 @@ function register(app, helpers) {
       if (me.rank < 1) return bad(res, 'Only staff can welcome players.');
       const target = await findPlayer(arg.split(/\s+/)[0]);
       if (!target) return bad(res, 'No player has that name.');
-      await notify(target.id, `Welcome to Aurelith XVI: Echoes of the Astral Tide, ${target.username}! Ask any question in Novice chat. Have fun.`);
+            const noticeId = await notify(target.id, `Welcome to Aurelith XVI: Echoes of the Astral Tide, ${target.username}! Ask any question in Novice chat. Have fun.`);
+      if (noticeId) {
+        const timer = setTimeout(() => { run('DELETE FROM chat WHERE id = $1', [noticeId]).catch(() => {}); }, 10000);
+        if (timer.unref) timer.unref();
+      }
       await run('INSERT INTO logs (user_id,line,created) VALUES ($1,$2,$3)',
         [target.id, `${await senderName()} welcomed you to Aurelith XVI: Echoes of the Astral Tide.`, now()]);
       await staffLog(req.userId, await senderName(), 'welcome', target.id, target.username, '');
