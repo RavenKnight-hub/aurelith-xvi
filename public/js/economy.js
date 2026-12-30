@@ -440,6 +440,9 @@ const GIL_TABS = [
   ['purchase', 'Purchase Gil'], ['boosts', 'Permanent Boosts'], ['misc', 'Miscellaneous'],
   ['qol', 'QoL/ViP'], ['logs', 'Package Logs'],
 ];
+const QOL_PRICES = { attack: 100, auto: 150, vip: 600, autos: 40 };
+const QOL_AUTO_QTY = 25;
+const QOL_VIP_AUTOS = 50;
 
 function gilQuote(amount) {
   const bulkPct = GIL_BULK.reduce((best, [min, pct]) => amount >= min ? pct : best, 0);
@@ -863,11 +866,121 @@ export function openGilShop(ctx) {
     );
   }
 
-  function paintQol() {
-    return h('div', { class: 'gs-card' },
-      h('h3', {}, 'QoL / ViP'),
-      h('p', { class: 'gs-sub' }, 'No QoL or ViP packages are on sale yet.'),
-      h('p', { class: 'gs-note' }, `Credits from Gil packages: ${fmtNum(ctx.user.credits || 0)}. Credits will be used for QoL and ViP options later.`),
+    function paintQol() {
+    const user = ctx.user;
+    const credits = Number(user.credits || 0);
+    const qol = user.qol || { vip: false, perks: {} };
+    const vip = !!qol.vip;
+    const perks = qol.perks || {};
+
+    async function buy(item, btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const res = await api('/api/qol/buy', { item });
+        toast(res.message || 'Purchase complete.', 'good');
+        ctx.setState(res.state);
+        paint();
+      } catch (err) {
+        toast(err.message, 'error');
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function creditButton(item, cost, label, extraClass) {
+      const can = credits >= cost;
+      const btn = h('button', {
+        class: `btn gold sm${extraClass ? ` ${extraClass}` : ''}`,
+        disabled: !can,
+        onclick: () => buy(item, btn),
+      }, label || `${fmtNum(cost)} Credits`);
+      return { btn, note: can ? '' : `Need ${fmtNum(cost - credits)} more Credits.` };
+    }
+
+    const vipPerk = (icon, title, text) => h('div', { class: 'gs-vip-perk' },
+      h('span', { class: 'gs-vip-perk-icon' }, icon),
+      h('div', {}, h('b', {}, title), h('span', {}, text)),
+    );
+
+    const vipBtn = creditButton('vip', QOL_PRICES.vip, `Activate Astral ViP \u2014 ${fmtNum(QOL_PRICES.vip)} Credits`, 'gs-vip-buy');
+    const vipCard = h('div', { class: `gs-vip-card${vip ? ' owned' : ''}` },
+      h('div', { class: 'gs-vip-ribbon' }, vip ? 'ACTIVE' : 'TOP TIER'),
+      h('div', { class: 'gs-vip-crown' }, '\u265b'),
+      h('div', { class: 'gs-vip-kicker' }, 'THE ULTIMATE QUALITY-OF-LIFE PASS'),
+      h('h3', { class: 'gs-vip-title' }, 'Astral ViP'),
+      h('p', { class: 'gs-vip-tagline' }, 'Stand above the rest. Every quality-of-life upgrade, a golden crown in chat, and a head start of autos \u2014 all in one permanent pass.'),
+      h('div', { class: 'gs-vip-perks' },
+        vipPerk('\u265b', 'ViP crown and gold name', 'Your name shines gold in chat and in the Players Online list.'),
+        vipPerk('\u2726', 'Battle Flow included', 'Your Attack! button recharges in 1 second instead of 2 seconds.'),
+        vipPerk('\u25c6', 'Auto Flow included', 'Auto runs wait 3 seconds between fights instead of 6 seconds.'),
+        vipPerk('+', `+${QOL_VIP_AUTOS} autos on activation`, 'Added the moment Astral ViP turns on.'),
+        vipPerk('\u221e', 'Permanent prestige', 'One-time purchase. No monthly fee. Stays on your account.'),
+      ),
+      vip
+        ? h('div', { class: 'gs-vip-active' }, '\u2726 ASTRAL ViP IS ACTIVE \u2726')
+        : h('div', { class: 'gs-vip-buywrap' },
+          vipBtn.btn,
+          vipBtn.note ? h('div', { class: 'gs-vip-need' }, vipBtn.note) : null,
+        ),
+      h('p', { class: 'gs-vip-fine' }, 'Uses Credits only. Your Gil balance is not touched.'),
+    );
+
+    function qolCard(key, icon, title, tagline, cost, desc) {
+      const active = !!perks[key];
+      const included = vip && active;
+      const purchase = creditButton(key, cost);
+      return h('div', { class: `gs-qol-card${active ? ' on' : ''}` },
+        h('div', { class: 'gs-qol-icon' }, icon),
+        h('div', { class: 'gs-qol-main' },
+          h('div', { class: 'gs-qol-title-row' },
+            h('b', {}, title),
+            included ? h('span', { class: 'gs-qol-tag' }, 'ViP PERK') : null,
+          ),
+          h('div', { class: 'gs-qol-tagline' }, tagline),
+          h('div', { class: 'gs-qol-desc' }, desc),
+          !active && purchase.note ? h('div', { class: 'gs-qol-need' }, purchase.note) : null,
+        ),
+        h('div', { class: 'gs-qol-side' },
+          active
+            ? h('span', { class: 'gs-qol-status' }, included ? '\u2726 Included' : '\u2713 Active')
+            : h('div', { class: 'gs-qol-cost' }, `${fmtNum(cost)} Credits`),
+          active ? null : purchase.btn,
+        ),
+      );
+    }
+
+    const autoBtn = creditButton('autos', QOL_PRICES.autos);
+    const autoCard = h('div', { class: 'gs-qol-card wide' },
+      h('div', { class: 'gs-qol-icon' }, '+'),
+      h('div', { class: 'gs-qol-main' },
+        h('div', { class: 'gs-qol-title-row' }, h('b', {}, 'Auto Reserve')),
+        h('div', { class: 'gs-qol-tagline' }, `+${QOL_AUTO_QTY} autos, whenever you need them`),
+        h('div', { class: 'gs-qol-desc' }, 'Each auto adds one more fight to an Auto run. Buy Auto Reserve as many times as you like.'),
+        h('div', { class: 'gs-qol-need' }, `You have ${fmtNum(user.autos || 0)} autos.${autoBtn.note ? ` ${autoBtn.note}` : ''}`),
+      ),
+      h('div', { class: 'gs-qol-side' },
+        h('div', { class: 'gs-qol-cost' }, `${fmtNum(QOL_PRICES.autos)} Credits`),
+        autoBtn.btn,
+      ),
+    );
+
+    return h('div', { class: 'gs-qol-page' },
+      vipCard,
+      h('div', { class: 'gs-qol-heading' },
+        h('h3', {}, 'Quality of Life'),
+        h('p', { class: 'gs-sub' }, 'Permanent upgrades that cut the wait. Buy one alone, or get both inside Astral ViP.'),
+      ),
+      h('div', { class: 'gs-qol-grid' },
+        qolCard('attack', '\u2726', 'Battle Flow', 'Faster manual attacks', QOL_PRICES.attack,
+          'Your Attack! button recharges in 1 second instead of 2 seconds. Permanent.'),
+        qolCard('auto', '\u25c6', 'Auto Flow', 'Faster Auto runs', QOL_PRICES.auto,
+          'Auto runs wait 3 seconds between fights instead of 6 seconds. Finish your Auto runs in half the time.'),
+        autoCard,
+      ),
+      h('div', { class: 'gs-qol-wallet' },
+        h('span', { class: 'gs-qol-wallet-label' }, 'Your Credits'),
+        h('b', {}, fmtNum(credits)),
+        h('span', { class: 'gs-qol-wallet-note' }, 'Credits come from approved Gil orders. QoL and ViP use Credits only.'),
+      ),
     );
   }
 
