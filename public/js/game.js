@@ -56,7 +56,7 @@ const GEM_LABEL = [['diamond', 'Starstones'], ['sapphire', 'Skystones'], ['ruby'
 let state = null;
 let page = 'battle';
 let selectedMob = null;
-let invTab = 'all';
+let invTab = 'weapon';
 let battleLines = [];
 let lastResult = null;
 let busy = false;
@@ -1256,7 +1256,7 @@ const RARITY_LABELS = ['Common', 'Fine', 'Superior', 'Radiant', 'Legendary'];
 
 function renderInventory(root, registry) {
   const s = registry.state;
-  const cats = [['all', 'All'], ['weapon', 'Weapons'], ['armour', 'Armour'], ['consumable', 'Consumables'], ['misc', 'Misc'], ['pet', 'Pet items'], ['orb', 'Orbs'], ['material', 'Materials'], ['map', 'Maps'], ['mount', 'Mounts']];
+  const cats = [['weapon', 'Weapons'], ['armour', 'Armour'], ['consumable', 'Consumables'], ['misc', 'Misc'], ['pet', 'Pet items'], ['orb', 'Orbs'], ['material', 'Materials'], ['map', 'Maps'], ['mount', 'Mounts']];
   const tabs = h('div', { class: 'tabs' }, ...cats.map(([k, label]) =>
     h('button', { class: k === invTab ? 'on' : '', onclick: () => { invTab = k; renderPage(); } }, label)));
 
@@ -1264,7 +1264,7 @@ function renderInventory(root, registry) {
   if (invTab === 'armour') items = items.filter(i => i.kind === 'gear' && i.slot !== 'weapon');
   else if (invTab === 'consumable') items = items.filter(i => i.kind === 'potion' || i.kind === 'food');
   else if (invTab === 'misc') items = items.filter(i => i.kind !== 'gear' && i.kind !== 'potion' && i.kind !== 'mount');
-  else if (invTab !== 'all') items = items.filter(i => i.kind === invTab || i.slot === invTab);
+  else items = items.filter(i => i.kind === invTab || i.slot === invTab);
 
   const rows = items.map(i => {
     const wrongClass = i.kind === 'gear' && i.cls && i.cls !== s.user.className;
