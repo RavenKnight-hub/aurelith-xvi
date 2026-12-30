@@ -1787,8 +1787,16 @@ async function sendChat() {
   if (!message) return;
   if (message.startsWith('/')) {
     try {
-      const r = await api('/api/command', { text: message });
-      chatSystem.push({ text: r.text || 'Done.', error: false });
+            const r = await api('/api/command', { text: message });
+      const entry = { text: r.text || 'Done.', error: false };
+      chatSystem.push(entry);
+      // The /welcome reply fades out of the chat after 10 seconds.
+      if (/^\/welcome\b/i.test(message)) {
+        setTimeout(() => {
+          const i = chatSystem.indexOf(entry);
+          if (i !== -1) { chatSystem.splice(i, 1); paintChat(); }
+        }, 10000);
+      }
       input.value = '';
       chatTab = 'chat';
       renderChatTabs();
